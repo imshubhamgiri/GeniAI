@@ -7,5 +7,8 @@ print(s  , type(s))
 s.remove(59);
 print(s)
 
-print(s.union(n))
-print(s.intersection(n))
+# print(s.union(n))
+# print(s.intersection(n))
+
+print(s.difference(n)) #Elements in s but not in n
+print({3,6}.issubset(s)) #Check if {3,6} is a subset of s
