@@ -1,4 +1,7 @@
 from datetime import datetime
+import json
+
+from Utilities.utilities import log
 
 
 def get_current_time():
@@ -25,3 +28,18 @@ TOOLS = [
 FUNCTION_NAME_TO_FUNCTION_MAP = {
     "get_current_time": get_current_time
 }
+
+
+def run_tool(tool_call):
+    tool_name = tool_call.function.name
+    tool_args = tool_call.function.arguments
+    try:
+        func_args = json.loads(tool_args or "{}")
+        fn = FUNCTION_NAME_TO_FUNCTION_MAP[tool_name]
+        log(f"Executing tool call: {tool_name} with args: {func_args}")
+        result = fn(**func_args)
+    except Exception as e:
+        result = f"Error while running {tool_name} : {e}"
+
+    log(f"  ↪ Result: " + str(result))
+    return result
